@@ -97,8 +97,27 @@ def curve_spread(X, y, feature, degrees, seeds):
 
     return spread
 
-# Step 4 - cv_mse (not yet solved)
-# TODO: implement
+# Step 4 - cv_mse
+import numpy as np
+from sklearn.model_selection import KFold, LeaveOneOut, cross_val_score
+
+def cv_mse(estimator, X, y, k=5, random_state=0):
+    # TODO: shuffled KFold; cross_val_score with neg MSE; return (mean, se) rounded to 2 decimals
+    kf = KFold(n_splits = k, random_state = random_state, shuffle=True)
+    model = estimator
+    scores = cross_val_score(model, X,y,cv = kf, scoring = 'neg_mean_squared_error')
+    mean_mse = round(-1 * scores.mean(),2)
+    std_mse = round(scores.std(ddof = 1) / np.sqrt(k),2)
+    return (mean_mse,std_mse)
+    
+
+def loocv_mse(estimator, X, y):
+    # TODO: LeaveOneOut; mean squared error over held-out points, rounded to 2 decimals
+    loo = LeaveOneOut()
+    model = estimator
+    scores = cross_val_score(model,X,y,cv = loo,scoring = 'neg_mean_squared_error')
+    mean_mse = round(-1 * scores.mean(),2)
+    return mean_mse
 
 # Step 5 - cv_spread_by_k (not yet solved)
 # TODO: implement
